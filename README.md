@@ -110,6 +110,7 @@ Stated honestly, because knowing the boundaries is part of the build:
 n8n · Claude Haiku (Anthropic) · Notion API
 
 ## Demo
+demo.mp4
 
 ## License
 
