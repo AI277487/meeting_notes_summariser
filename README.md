@@ -111,8 +111,6 @@ n8n · Claude Haiku (Anthropic) · Notion API
 
 ## Demo
 
-[Loom walkthrough](ADD_YOUR_LOOM_LINK_HERE)
-
 ## License
 
 MIT
