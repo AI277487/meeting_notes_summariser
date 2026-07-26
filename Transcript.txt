@@ -1,0 +1,56 @@
+Zoom Transcript — product sync
+Jul 21, 2026
+
+Priya Nair  10:02
+sorry give me one sec my camera's being weird — okay can you see me now? cool. um so yeah I wanted to talk about the onboarding thing because the numbers are not great, Meera did you get a chance to look
+
+Meera  10:03
+yeah so I mean it's basically step three, like the verification screen, we're losing a huge chunk there, I don't have the exact but it's like a third, maybe more
+
+Rohan  10:03
+it's the copy though right, like nobody knows to check their spam folder, I've said this before honestly
+
+Priya Nair  10:04
+right, right. so okay the question is do we just like, get rid of it for now? like let people in and make them verify later
+
+Meera  10:05
+we could, um, yeah that's doable, it's not — it's a backend thing but it's not massive, I'd have to look
+
+Priya Nair  10:05
+can you look and lmk, like ballpark, by end of week?
+
+Meera  10:05
+yeah thursday probably
+
+Rohan  10:06
+i'll redo the screen anyway, the copy's bad regardless of what we decide, i can get you something end of week
+
+Sameer  10:07
+quick thing — do we tell people about this or just... do it
+
+Priya Nair  10:08
+mm i'd say just do it for now honestly, we can figure out messaging later if the numbers actually move, i don't want to make a thing of it yet
+
+Sameer  10:08
+yeah ok. oh also the help center thing is gonna be wrong, the article that explains verification
+
+Priya Nair  10:09
+oh yeah. yeah that needs updating before this goes out, someone's gotta
+
+Rohan  10:09
+[inaudible] coffee machine actually works now
+
+Meera  10:10
+lol finally
+
+Priya Nair  10:10
+okay wait focus — the other thing, i think we should test it not just ship it, like split it, half and half
+
+Meera  10:11
+yeah i can put it behind a flag, that's fine, couple weeks?
+
+Priya Nair  10:11
+yeah like two weeks then we look. okay i think that's it? cool thanks everyone, monday
+
+Sameer  10:12
+thanks

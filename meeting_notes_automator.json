@@ -1,0 +1,204 @@
+{
+  "name": "meeting notes automator",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You extract structured notes from meeting transcripts. Work only from\nwhat the transcript actually says — do not invent action items, owners,\nor decisions.\n{{ $json.transcript }}\n\nAn action item is a concrete task someone agreed to do. If the owner\nisn't clear from the transcript, set owner to \"unassigned\" rather than\nguessing a name.\n\nA decision is a conclusion the group actually settled on, not something\nmerely discussed.\n\nIf the transcript contains no action items, or no decisions, return an\nempty list for that field. An empty list is correct and expected — do\nnot pad it to look complete.\n",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        384,
+        0
+      ],
+      "id": "9cef484b-8aaf-43f0-ba2e-5f920688f889",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        64,
+        208
+      ],
+      "id": "9e04a857-da76-4ddc-8554-22f451423703",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "CRVaVbAWsyhWX6Xp",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n    \"type\": \"object\",\n    \"properties\": {\n      \"summary\": {\n        \"type\": \"string\",\n        \"description\": \"A 2-4 sentence overview of what the meeting covered\"\n      },\n      \"action_items\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"task\": { \"type\": \"string\" },\n            \"owner\": { \"type\": \"string\", \"description\": \"Person responsible, or 'unassigned'\" }\n          },\n          \"required\": [\"task\", \"owner\"]\n        }\n      },\n      \"decisions\": {\n        \"type\": \"array\",\n        \"items\": { \"type\": \"string\" }\n      }\n    },\n    \"required\": [\"summary\", \"action_items\", \"decisions\"]\n  }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        208
+      ],
+      "id": "3d17973f-2971-46d1-bde2-2669b14974e8",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "3a6bb2c8-3760-801b-90c7-c2e35f1f9f2c",
+          "mode": "list",
+          "cachedResultName": "meeting notes",
+          "cachedResultUrl": "https://app.notion.com/p/3a6bb2c83760801b90c7c2e35f1f9f2c"
+        },
+        "title": "=meeting:{{ $now }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "date|date",
+              "date": "={{$now}}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.output.summary }}"
+            },
+            {
+              "key": "action items|rich_text",
+              "textContent": "={{ $json.output.action_items.map((i,n)=>(n+1)+\".\"+i.task+\" --> \"+i.owner).join(\"\\n\")}}"
+            },
+            {
+              "key": "decisions|rich_text",
+              "textContent": "={{$json.output.decisions.map((i,n)=>(n+1)+\". \"+i).join(\"\\n\")}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "4609efbc-345b-4b7e-a892-7f588caf3246",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "oIimAdcoR3pVbpA4",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Meeting Notes Generator",
+        "formDescription": "fill text of transcript",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "transcript"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        96,
+        0
+      ],
+      "id": "4fb60dbd-9e14-46fc-bd6b-b3efd897b2e1",
+      "name": "On form submission",
+      "webhookId": "fe4325ac-ded6-4bf8-b45c-7b4729dd7995"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "56cedebc-3158-496e-92a7-40ba416b9ebe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0cf7703b046936f661a6f81ec8bd6e555336d534a91ae10333eddc09f4d871f6"
+  },
+  "nodeGroups": [],
+  "id": "2iCT1xHNoc3HZLU2",
+  "tags": [
+    {
+      "updatedAt": "2026-07-20T09:52:38.918Z",
+      "createdAt": "2026-07-20T09:52:38.918Z",
+      "id": "M9e5s6IgMUVL5pU9",
+      "name": "phase3"
+    }
+  ]
+}
